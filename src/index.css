@@ -1,0 +1,613 @@
+@import "tailwindcss";
+@source "./";
+
+/* ============================================
+   QuickMathAR Design System — Tailwind v4
+   ============================================ */
+
+@theme {
+  --color-bg-primary: #FAFAF8;
+  --color-bg-secondary: #F5F5F0;
+  --color-text-primary: #1C1C1E;
+  --color-text-secondary: #6E6E73;
+  --color-accent: #FF6B35;
+  --color-accent-soft: #FFE8D6;
+  --color-accent-dark: #E55A25;
+  --color-glass: rgba(255, 255, 255, 0.7);
+  --color-glass-border: rgba(0, 0, 0, 0.08);
+  --color-card-bg: rgba(255, 255, 255, 0.5);
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+}
+
+/* ============================================
+   Dark Theme Overrides
+   ============================================ */
+[data-theme="dark"] {
+  --color-bg-primary: #060610;
+  --color-bg-secondary: #0B0B1A;
+  --color-text-primary: #F0F0F5;
+  --color-text-secondary: #9E9EB0;
+  --color-accent: #4A9EFF;
+  --color-accent-soft: rgba(74, 158, 255, 0.12);
+  --color-accent-dark: #6BB3FF;
+  --color-glass: rgba(12, 12, 30, 0.7);
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+  --color-card-bg: rgba(18, 18, 40, 0.5);
+}
+
+/* ============================================
+   Global Theme Transition
+   ============================================ */
+html,
+body,
+body *,
+body *::before,
+body *::after {
+  transition-property: background-color, color, border-color, box-shadow, opacity, fill, stroke;
+  transition-duration: 0.5s;
+  transition-timing-function: ease;
+}
+
+/* Exclude elements that need their own animation timing */
+.iphone-screen img,
+.particle,
+.gradient-orb,
+.logo-breathe,
+.iphone-float,
+[data-theme-no-transition] {
+  transition-property: none !important;
+}
+
+/* ============================================
+   Base & Reset
+   ============================================ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ============================================
+   Dark Mode — Animated Gradient Background
+   ============================================ */
+@keyframes dark-gradient-drift {
+  0% {
+    background-position: 0% 50%;
+  }
+  25% {
+    background-position: 50% 100%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  75% {
+    background-position: 50% 0%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+[data-theme="dark"] body {
+  background: linear-gradient(
+    -45deg,
+    #060610,
+    #0a0f2e,
+    #060610,
+    #0d1535,
+    #060610,
+    #081028
+  );
+  background-size: 400% 400%;
+  animation: dark-gradient-drift 35s ease infinite;
+}
+
+/* ============================================
+   Layout Containers
+   ============================================ */
+.section-container {
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .section-container {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-container {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+.nav-container {
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+/* ============================================
+   Typography
+   ============================================ */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+/* ============================================
+   Selection
+   ============================================ */
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-text-primary);
+}
+
+/* ============================================
+   Scrollbar
+   ============================================ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.25);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.4);
+}
+
+/* ============================================
+   Gradient Orbs (Hero background)
+   ============================================ */
+@keyframes orb-float-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(80px, -60px) scale(1.1); }
+  50% { transform: translate(-40px, 80px) scale(0.95); }
+  75% { transform: translate(60px, 40px) scale(1.05); }
+}
+
+@keyframes orb-float-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(-70px, 50px) scale(1.05); }
+  50% { transform: translate(60px, -70px) scale(1.1); }
+  75% { transform: translate(-50px, -30px) scale(0.95); }
+}
+
+@keyframes orb-float-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(50px, 70px) scale(1.08); }
+  66% { transform: translate(-60px, -50px) scale(0.92); }
+}
+
+@keyframes orb-float-4 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  20% { transform: translate(-80px, -40px) scale(1.05); }
+  40% { transform: translate(40px, 60px) scale(0.95); }
+  60% { transform: translate(70px, -30px) scale(1.1); }
+  80% { transform: translate(-30px, 50px) scale(1); }
+}
+
+.gradient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.4;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.gradient-orb--orange {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #FF6B35 0%, transparent 70%);
+  animation: orb-float-1 20s ease-in-out infinite;
+}
+
+.gradient-orb--purple {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, #8B5CF6 0%, transparent 70%);
+  animation: orb-float-2 25s ease-in-out infinite;
+}
+
+.gradient-orb--blue {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #3B82F6 0%, transparent 70%);
+  animation: orb-float-3 22s ease-in-out infinite;
+}
+
+.gradient-orb--pink {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, #EC4899 0%, transparent 70%);
+  animation: orb-float-4 18s ease-in-out infinite;
+}
+
+/* Dark mode orbs — shift to blue palette */
+[data-theme="dark"] .gradient-orb--orange {
+  background: radial-gradient(circle, #1a6fee 0%, transparent 70%);
+  opacity: 0.3;
+}
+
+[data-theme="dark"] .gradient-orb--purple {
+  background: radial-gradient(circle, #2563eb 0%, transparent 70%);
+  opacity: 0.25;
+}
+
+[data-theme="dark"] .gradient-orb--blue {
+  background: radial-gradient(circle, #4A9EFF 0%, transparent 70%);
+  opacity: 0.3;
+}
+
+[data-theme="dark"] .gradient-orb--pink {
+  background: radial-gradient(circle, #0d47a1 0%, transparent 70%);
+  opacity: 0.2;
+}
+
+/* ============================================
+   Particle Dust
+   ============================================ */
+@keyframes particle-float {
+  0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 0.3; }
+  90% { opacity: 0.3; }
+  50% { transform: translateY(-100px) translateX(30px); }
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--color-text-secondary);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  animation: particle-float linear infinite;
+}
+
+[data-theme="dark"] .particle {
+  background: rgba(74, 158, 255, 0.5);
+}
+
+/* ============================================
+   iPhone Mockup
+   ============================================ */
+.iphone-frame {
+  width: 280px;
+  height: 580px;
+  border-radius: 48px;
+  border: 10px solid #2C2C2E;
+  background: #000;
+  position: relative;
+  box-shadow:
+    0 0 0 2px #1a1a1a,
+    0 25px 60px -12px rgba(0, 0, 0, 0.45),
+    0 10px 30px -5px rgba(0, 0, 0, 0.3),
+    inset 0 0 20px rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .iphone-frame {
+  border-color: #3a3a4e;
+  box-shadow:
+    0 0 0 2px #2a2a3e,
+    0 25px 60px -12px rgba(0, 0, 0, 0.7),
+    0 10px 30px -5px rgba(0, 0, 0, 0.5),
+    0 0 80px rgba(74, 158, 255, 0.08),
+    inset 0 0 20px rgba(255, 255, 255, 0.03);
+}
+
+.iphone-notch {
+  width: 100px;
+  height: 28px;
+  background: #000;
+  border-radius: 16px;
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.iphone-screen {
+  border-radius: 38px;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.iphone-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* ============================================
+   iPhone Float Animation
+   ============================================ */
+@keyframes iphone-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+.iphone-float {
+  animation: iphone-float 4s ease-in-out infinite;
+}
+
+/* ============================================
+   Logo Breathing
+   ============================================ */
+@keyframes logo-breathe {
+  0%, 100% { transform: scale(1) rotateY(0deg); }
+  50% { transform: scale(1.05) rotateY(8deg); }
+}
+
+.logo-breathe {
+  animation: logo-breathe 4s ease-in-out infinite;
+  perspective: 800px;
+}
+
+/* ============================================
+   Rotating Border (Avatar)
+   ============================================ */
+@keyframes rotate-border {
+  0% { --angle: 0deg; }
+  100% { --angle: 360deg; }
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.avatar-ring {
+  background: conic-gradient(from var(--angle), #FF6B35, #8B5CF6, #3B82F6, #EC4899, #FF6B35);
+  animation: rotate-border 4s linear infinite;
+  padding: 4px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+[data-theme="dark"] .avatar-ring {
+  background: conic-gradient(from var(--angle), #4A9EFF, #6366f1, #2563eb, #7c3aed, #4A9EFF);
+}
+
+/* ============================================
+   SVG Stroke Animation
+   ============================================ */
+@keyframes stroke-draw {
+  0% { stroke-dashoffset: 100; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.icon-draw {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.icon-draw.visible {
+  animation: stroke-draw 1s ease forwards;
+}
+
+/* ============================================
+   Glassmorphism Utilities
+   ============================================ */
+.glass {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .glass {
+  background: rgba(12, 12, 30, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 20px;
+  padding: 32px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.5s ease, border-color 0.5s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] .glass-card {
+  background: rgba(15, 15, 35, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .glass-card:hover {
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.4), 0 0 30px rgba(74, 158, 255, 0.05);
+}
+
+/* ============================================
+   Nav Link Underline
+   ============================================ */
+.nav-link {
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--color-accent);
+  transform: translateX(-50%) scaleX(0);
+  transition: transform 0.3s ease;
+  border-radius: 1px;
+}
+
+.nav-link:hover::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* ============================================
+   Reduced Motion
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .iphone-float,
+  .logo-breathe,
+  .gradient-orb,
+  .particle {
+    animation: none !important;
+  }
+}
+
+/* ============================================
+   Badge Pill
+   ============================================ */
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-dark);
+}
+
+/* ============================================
+   Privacy Reading Progress
+   ============================================ */
+.reading-progress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  background: var(--color-accent);
+  border-radius: 0 2px 2px 0;
+  transition: height 0.1s linear;
+}
+
+/* ============================================
+   Contact Card Gradients
+   ============================================ */
+.contact-card--email {
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.08), rgba(255, 107, 53, 0.02));
+  border: 1px solid rgba(255, 107, 53, 0.15);
+}
+
+.contact-card--email:hover {
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.14), rgba(255, 107, 53, 0.05));
+}
+
+.contact-card--github {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(139, 92, 246, 0.02));
+  border: 1px solid rgba(139, 92, 246, 0.15);
+}
+
+.contact-card--github:hover {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(139, 92, 246, 0.05));
+}
+
+.contact-card--linkedin {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(59, 130, 246, 0.02));
+  border: 1px solid rgba(59, 130, 246, 0.15);
+}
+
+.contact-card--linkedin:hover {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(59, 130, 246, 0.05));
+}
+
+/* ============================================
+   Dark Mode — App Store Badge Inversion
+   ============================================ */
+[data-theme="dark"] .app-store-badge {
+  filter: invert(1);
+}
+
+/* ============================================
+   Dark Mode — Hardcoded border overrides
+   ============================================ */
+[data-theme="dark"] .privacy-list-item {
+  border-left-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* ============================================
+   Dark Mode — Footer border
+   ============================================ */
+[data-theme="dark"] footer {
+  border-top-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* ============================================
+   Dark Mode — Footer separator dot
+   ============================================ */
+[data-theme="dark"] .footer-dot {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
