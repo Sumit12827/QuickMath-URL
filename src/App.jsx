@@ -10,6 +10,7 @@ import Footer from './components/Footer'
 export default function App() {
   return (
     <ThemeProvider>
+      {/* Theme wraps the whole page so every section stays in sync. */}
       <div className="min-h-screen bg-bg-primary">
         <Navbar />
         <main>

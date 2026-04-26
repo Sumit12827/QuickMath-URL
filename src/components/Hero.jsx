@@ -6,6 +6,7 @@ import appStoreBadge from '../assets/images/black.svg'
 import { useTheme } from '../context/ThemeContext'
 
 const headlineWords = ['Math,', 'Visualized in 3D.']
+// Two beats keep the hero headline easy to scan.
 
 const containerVariants = {
   hidden: {},

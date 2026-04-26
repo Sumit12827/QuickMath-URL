@@ -44,6 +44,7 @@ function CountUp({ target, decimals = 0, prefix = '', suffix = '' }) {
   useEffect(() => {
     if (!inView) return
 
+    // Only animate once the stats are actually on screen.
     const duration = 2000
     const startTime = Date.now()
 

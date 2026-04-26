@@ -8,6 +8,7 @@ export function useTheme() {
 
 function getInitialTheme() {
   const stored = localStorage.getItem('quickmath-theme')
+  // Prefer the saved choice, then the OS setting.
   if (stored === 'dark' || stored === 'light') return stored
   if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark'
   return 'light'
@@ -18,6 +19,7 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     const root = document.documentElement
+    // Mirror the active theme onto the document root.
     root.setAttribute('data-theme', theme)
     localStorage.setItem('quickmath-theme', theme)
   }, [theme])

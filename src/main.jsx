@@ -5,6 +5,7 @@ import App from './App'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
+    {/* StrictMode helps catch rough edges during development. */}
     <App />
   </StrictMode>,
 )

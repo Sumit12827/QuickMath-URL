@@ -17,12 +17,14 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   useEffect(() => {
+    // After a short scroll, the nav gets the glass treatment.
     const onScroll = () => setScrolled(window.scrollY > 50)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   useEffect(() => {
+    // Lock body scroll while the mobile menu is open.
     if (mobileOpen) {
       document.body.style.overflow = 'hidden'
     } else {
