@@ -101,7 +101,9 @@ export default function Hero() {
             >
               {/* Primary CTA */}
               <a
-                href="#"
+                href="https://apps.apple.com/in/app/quickmathar/id6780768001"
+                target="_blank"
+                rel="noopener noreferrer"
                 style={{
                   display: 'inline-flex',
                   transition: 'transform 0.2s',

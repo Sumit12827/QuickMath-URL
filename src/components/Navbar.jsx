@@ -78,7 +78,9 @@ export default function Navbar() {
             <ThemeToggle />
 
             <a
-              href="#"
+              href="https://apps.apple.com/in/app/quickmathar/id6780768001"
+              target="_blank"
+              rel="noopener noreferrer"
               className="hidden sm:inline-flex items-center hover:scale-105 active:scale-95 transition-transform duration-200"
               aria-label="Download QuickMathAR on the App Store"
             >
@@ -135,7 +137,9 @@ export default function Navbar() {
               </motion.div>
 
               <motion.a
-                href="#"
+                href="https://apps.apple.com/in/app/quickmathar/id6780768001"
+                target="_blank"
+                rel="noopener noreferrer"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.35, type: 'spring', stiffness: 300, damping: 30 }}

@@ -12,7 +12,9 @@ export default function Footer() {
           </a>
           <span className="footer-dot" style={{ width: '4px', height: '4px', borderRadius: '50%', backgroundColor: 'rgba(0,0,0,0.08)' }} aria-hidden="true" />
           <a
-            href="#"
+            href="https://apps.apple.com/in/app/quickmathar/id6780768001"
+            target="_blank"
+            rel="noopener noreferrer"
             style={{ color: 'var(--color-text-secondary)', textDecoration: 'none', transition: 'color 0.2s' }}
           >
             App Store
